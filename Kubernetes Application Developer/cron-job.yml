@@ -1,0 +1,17 @@
+apiVersion: batch/v1beta1
+kind: CronJob
+metadata:
+  name: "reporting-generator"
+spec:
+  schedule: "*/1 * * * *"
+  jobTemplate:
+    spec:
+      completions: 1
+      parallelism: 1
+      template:
+        spec:
+          containers:
+          - name: reporting-tool
+            image: reporting-tool
+            command: ['echo', 'Hello, Kubernetes!']
+          restartPolicy: Never

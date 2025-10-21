@@ -1,0 +1,38 @@
+###### minikube ######
+Open minikube terminal: minikube ssh
+See IP: minikube ip
+
+###### Podman/Docker ######
+
+
+###### kubectl ######
+https://kubernetes.io/docs/reference/generated/kubectl/kubectl-commands#-strong-getting-started-strong-
+
+Create pod: kubectl create -f <file_name>.yaml
+Delete pod: kubectl delete pod <pod_name>
+Update pod: kubectl apply -f <file_name>.yaml
+Open terminal of container: kubectl exec nginx -t --bash
+Expose pod:
+    - kubectl proxy
+    - kubectl port-forward nginx <host_port>:<container_port>
+    - kubectl expose pod nginx --port=80 --name=nginx-svc --type=LoadBalancer ## LoadBalancer only works with minikube, use Nodeport instead
+Describe pods:
+    - kubectl describe pod <pod_name>
+    - kubectl get pod <pod_name> -o wide
+    - kubectl get pod <pod_name> -o yaml
+    - kubectl get pod <pod_name> -o yaml > <file_name>.yaml
+Logs:
+    - kubectl logs <pod_name>
+    - kubectl logs <pod_name> -f ## -f to see live logs
+Show labels: kubectl get pods --show-labels
+Selectors: 
+    - kubectl get pods --show-labels -l <key>=<value>
+    - kubectl get pods --show-labels -l '<key> in (<value>, <value>)'
+
+### Deployments ###
+
+Scale a deployments: kubectl scale deploy <Deployment_Name> --replicas=<Number>
+Scale with selector: kubectl scale deploy -l <key>=<value> --replicas=5
+
+
+### Services ###

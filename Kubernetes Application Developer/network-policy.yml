@@ -1,0 +1,32 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: my-network-policy
+spec:
+  podSelector: ## This protects the pods with the label role=db
+    matchLabels:
+      role: db
+  policyTypes:
+  - Ingress
+  # - Egress
+  ingress:
+  - from:
+    - podSelector: ## Allow traffic from the pods with the label app=myapp
+        matchLabels:
+          app: myapp
+      ports:
+      - protocol: TCP
+        port: 3306
+      namespaceSelector: ## Allow traffic from the pods in the namespace with the label env=dev
+        matchLabels:
+          env: dev
+    - ipBlock:
+        cidr: 192.168.5.10/32 ## Allow traffic from the IP address
+  # egress:
+  # - to:
+  #   - podSelector:
+  #       matchLabels:
+  #         app: myapp
+  #   ports:
+  #   - protocol: TCP
+  #     port: 3306

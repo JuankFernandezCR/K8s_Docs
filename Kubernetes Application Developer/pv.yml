@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: pv-vol1
+spec:
+  capacity:
+    storage: 1Gi
+  accessModes: # The accessModes could be ReadWriteOnce, ReadOnlyMany, ReadWriteMany
+    - ReadWriteOnce
+  hostPath:
+    path: "/mnt/data"
+  persistentVolumeReclaimPolicy: Retain # The reclaimPolicy could be Retain, Recycle, Delete

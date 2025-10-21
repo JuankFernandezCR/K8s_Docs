@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx
+  labels:
+    zone: prod
+    version: v1
+    test: hello
+spec:
+  containers:
+   - name: nginx   
+     image: juankcr1612/nginx:v1

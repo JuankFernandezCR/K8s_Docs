@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: statefulset-app
+spec:
+  serviceName: "statefulset-service"
+  replicas: 3
+  selector:
+    matchLabels:
+      app: statefulset-app
+  template:
+    metadata:
+      labels:
+        app: statefulset-app
+    spec:
+      containers:
+      - name: statefulset-app
+        image: nginx
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - name: statefulset-vol
+          mountPath: /usr/share/nginx/html
+  volumeClaimTemplates:
+  - metadata:
+      name: statefulset-vol
+    spec:
+      accessModes: [ "ReadWriteOnce" ]
+      resources:
+        requests:
+          storage: 1Gi
